@@ -1,6 +1,7 @@
 @extends('layouts.public.app')
 
 @section('title', 'Política de Privacidade')
+@section('meta_description', 'Saiba como a Malu Store utiliza e protege dados de cadastro, pedidos, pagamentos, entregas e atendimento.')
 
 @section('content')
     <x-legal.document

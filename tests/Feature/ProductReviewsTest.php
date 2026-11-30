@@ -44,7 +44,7 @@ class ProductReviewsTest extends TestCase
             ->assertSee('"reviewCount":1', false);
     }
 
-    public function test_demo_review_is_clearly_identified_and_not_presented_as_verified_purchase(): void
+    public function test_demo_review_is_not_presented_publicly_or_counted(): void
     {
         $product = Product::factory()->create();
         $user = User::factory()->create(['name' => 'Ana']);
@@ -60,7 +60,10 @@ class ProductReviewsTest extends TestCase
 
         $this->get(route('product.show', $product))
             ->assertOk()
-            ->assertSee('Avaliação demonstrativa')
+            ->assertSee('Avaliações (0)')
+            ->assertSee('Este produto ainda não recebeu avaliações.')
+            ->assertDontSee('Avaliação de teste')
+            ->assertDontSee('Avaliação demonstrativa')
             ->assertDontSee('Compra verificada')
             ->assertDontSee('aggregateRating');
     }

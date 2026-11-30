@@ -18,6 +18,9 @@
             </h3>
 
             <ul class="space-y-1">
+                <li><a href="{{ route('about') }}" class="hover:text-[#bd5564]">Sobre a Malu Store</a></li>
+                <li><a href="{{ route('inspiration.index') }}" class="hover:text-[#bd5564]">Malu Inspira</a></li>
+                <li><a href="{{ route('faq') }}" class="hover:text-[#bd5564]">Perguntas frequentes</a></li>
                 <li>
                     <a href="{{ route('policy') }}" class="hover:text-[#bd5564]">
                         Política de Troca
@@ -58,6 +61,12 @@
                     {{ $storeSettings->whatsapp ?: '(11) 93149-4708' }}
                 </a>
             </p>
+
+            <ul class="mt-3 space-y-1">
+                <li><a href="{{ route('contact') }}" class="hover:text-[#bd5564]">Central de atendimento</a></li>
+                <li><a href="{{ route('size-guide') }}" class="hover:text-[#bd5564]">Guia de tamanhos</a></li>
+                <li><a href="{{ route('fabric-guide') }}" class="hover:text-[#bd5564]">Guia de tecidos</a></li>
+            </ul>
         </div>
 
         <div>

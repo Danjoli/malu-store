@@ -16,8 +16,8 @@ class PublicProductController extends Controller
     public function show(Product $product, ProductSizeGuide $sizeGuide, Request $request, FavoriteStateService $favoriteState)
     {
         $product = Product::with(['images', 'variants', 'category'])
-            ->withCount('reviews')
-            ->withAvg('reviews', 'rating')
+            ->withCount(['reviews as reviews_count' => fn ($query) => $query->where('is_demo', false)])
+            ->withAvg(['reviews as reviews_avg_rating' => fn ($query) => $query->where('is_demo', false)], 'rating')
             ->where('active', 1)
             ->whereKey($product->id)
             ->firstOrFail();
@@ -45,6 +45,7 @@ class PublicProductController extends Controller
         $favoriteState->mark($relatedProducts, $request->user());
 
         $reviews = $product->reviews()
+            ->where('is_demo', false)
             ->with('user:id,name')
             ->latest()
             ->take(12)

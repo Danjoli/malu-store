@@ -1,6 +1,7 @@
 @extends('layouts.public.app')
 
 @section('title', 'Termos de Uso')
+@section('meta_description', 'Conheça os termos aplicáveis ao uso da loja, cadastro, pedidos e serviços oferecidos pela Malu Store.')
 
 @section('content')
     <x-legal.document

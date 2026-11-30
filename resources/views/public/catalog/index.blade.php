@@ -1,6 +1,7 @@
 @extends('layouts.public.app')
 
 @section('title', 'Todos os produtos')
+@section('meta_description', 'Explore os produtos disponíveis da Malu Store com filtros por categoria, cor, tamanho e preço.')
 
 @section('content')
     @php

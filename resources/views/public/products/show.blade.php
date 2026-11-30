@@ -1,9 +1,9 @@
 @extends('layouts.public.app')
 
 @section('title', $product->name)
+@section('meta_description', Str::limit($product->description, 155))
 
 @push('head')
-    <meta name="description" content="{{ Str::limit($product->description, 155) }}">
     <meta property="og:type" content="product">
     <meta property="og:title" content="{{ $product->name }} | Malu Store">
     <meta property="og:description" content="{{ Str::limit($product->description, 180) }}">
