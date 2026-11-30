@@ -70,6 +70,10 @@
             >
                 Calças
             </a>
+
+            <a href="{{ route('inspiration.index') }}" class="transition hover:text-[#bd5564]">
+                Inspira
+            </a>
         </nav>
 
         <nav
@@ -125,6 +129,14 @@
                     class="rounded-lg px-3 py-2 hover:bg-[#fdf0f3] hover:text-[#bd5564]"
                 >
                     Favoritos
+                </a>
+
+                <a
+                    @click="menuOpen = false"
+                    href="{{ route('inspiration.index') }}"
+                    class="rounded-lg px-3 py-2 hover:bg-[#fdf0f3] hover:text-[#bd5564]"
+                >
+                    Malu Inspira
                 </a>
             </div>
         </nav>

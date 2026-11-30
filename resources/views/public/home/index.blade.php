@@ -1,6 +1,24 @@
 @extends('layouts.public.app')
 
 @section('title', 'Loja')
+@section('meta_description', 'Moda feminina com informações de tamanho, tecidos e caimento. Conheça a curadoria, os produtos e os guias da Malu Store.')
+
+@push('head')
+    <script type="application/ld+json" nonce="{{ Vite::cspNonce() }}">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'OnlineStore',
+        'name' => 'Malu Store',
+        'url' => route('home'),
+        'description' => 'Loja online de moda feminina com guias de tamanho, tecidos, caimento e conservação.',
+        'email' => \App\Models\StoreSetting::current()->support_email ?: config('mail.from.address'),
+        'contactPoint' => [
+            '@type' => 'ContactPoint',
+            'contactType' => 'customer service',
+            'telephone' => \App\Models\StoreSetting::current()->whatsapp ?: '(11) 93149-4708',
+            'availableLanguage' => 'pt-BR',
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
 
 @section('content')
     {{-- Banner principal --}}
@@ -191,6 +209,26 @@
                 <p class="text-xl text-[var(--store-sage)]">▤</p>
                 <p class="mt-1 text-[10px] font-bold uppercase tracking-wider">Parcele em até {{ \App\Models\StoreSetting::current()->max_installments }}x</p>
                 <p class="text-[10px] text-stone-500">sem juros no cartão</p>
+            </div>
+        </div>
+    </section>
+
+    {{-- Galeria / Instagram --}}
+    <section class="store-container home-container py-14 sm:py-16">
+        <div class="grid items-center gap-8 lg:grid-cols-[.85fr_1.15fr]">
+            <div>
+                <p class="store-kicker">Escolhas com mais informação</p>
+                <h2 class="store-title mt-3 text-3xl sm:text-4xl">Conheça antes de vestir</h2>
+                <p class="store-muted mt-5 max-w-xl text-sm leading-7">Criamos guias próprios para ajudar você a comparar medidas, entender a composição, avaliar o caimento e conservar cada peça. Informação útil para comprar com mais segurança e aproveitar melhor o guarda-roupa.</p>
+                <a href="{{ route('inspiration.index') }}" class="store-button store-button-primary mt-6">Explorar Malu Inspira</a>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                @foreach (\App\Support\EditorialContent::all()->take(4) as $article)
+                    <a href="{{ route('inspiration.show', $article['slug']) }}" class="store-card p-5 transition hover:-translate-y-1 hover:shadow-md">
+                        <span class="store-kicker">{{ $article['category'] }}</span>
+                        <strong class="mt-2 block text-sm leading-6 text-stone-800">{{ $article['title'] }}</strong>
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>

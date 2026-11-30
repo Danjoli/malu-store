@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Category;
 use App\Models\Product;
+use App\Support\EditorialContent;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
@@ -35,14 +35,18 @@ class GenerateSitemap extends Command
             ['loc' => route('policy'), 'lastmod' => now()],
             ['loc' => route('terms'), 'lastmod' => now()],
             ['loc' => route('privacy'), 'lastmod' => now()],
+            ['loc' => route('about'), 'lastmod' => now()],
+            ['loc' => route('contact'), 'lastmod' => now()],
+            ['loc' => route('faq'), 'lastmod' => now()],
+            ['loc' => route('size-guide'), 'lastmod' => now()],
+            ['loc' => route('fabric-guide'), 'lastmod' => now()],
+            ['loc' => route('inspiration.index'), 'lastmod' => now()],
         ];
 
-        $categories = Category::query()->get();
-
-        foreach ($categories as $category) {
+        foreach (EditorialContent::all() as $article) {
             $urls[] = [
-                'loc' => route('catalog.index', ['category' => $category->slug]),
-                'lastmod' => $category->updated_at,
+                'loc' => route('inspiration.show', $article['slug']),
+                'lastmod' => $article['updated_at'],
             ];
         }
 
@@ -63,7 +67,10 @@ class GenerateSitemap extends Command
         foreach ($urls as $url) {
             $xml[] = '    <url>';
             $xml[] = '        <loc>'.htmlspecialchars($url['loc'], ENT_XML1, 'UTF-8').'</loc>';
-            $xml[] = '        <lastmod>'.$url['lastmod']->toDateString().'</lastmod>';
+            $lastModified = is_string($url['lastmod'])
+                ? $url['lastmod']
+                : $url['lastmod']->toDateString();
+            $xml[] = '        <lastmod>'.$lastModified.'</lastmod>';
             $xml[] = '    </url>';
         }
 

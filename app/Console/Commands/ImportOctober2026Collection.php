@@ -4,11 +4,8 @@ namespace App\Console\Commands;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\ProductReview;
-use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class ImportOctober2026Collection extends Command
@@ -87,8 +84,6 @@ class ImportOctober2026Collection extends Command
             $this->line("Importado: {$item['name']}");
         }
 
-        $this->seedDemoReviews();
-
         $this->info(count($this->catalog()).' produtos da coleção importados com sucesso.');
 
         return self::SUCCESS;
@@ -158,48 +153,5 @@ class ImportOctober2026Collection extends Command
             'conjunto-iris' => ['details' => 'Conjunto de duas peças. Colete sem mangas com decote em V e fechamento frontal por botões, acompanhado de calça de cintura alta e corte reto.', 'composition' => "Tecido sensorial, conforme informação do fornecedor. Os percentuais da fibra não foram informados. {$labelNotice}"],
             'conjunto-zara' => ['details' => 'Conjunto de duas peças. Blusa cropped de mangas curtas e decote redondo, acompanhada de calça pantalona de cintura alta e pernas amplas.', 'composition' => "Linho com elastano, conforme informação do fornecedor. {$labelNotice}"],
         ];
-    }
-
-    private function seedDemoReviews(): void
-    {
-        $reviewers = [
-            'ana' => User::query()->firstOrCreate(
-                ['email' => 'avaliacao.ana@example.invalid'],
-                ['name' => 'Ana (demonstração)', 'password' => Hash::make(str()->random(40))],
-            ),
-            'beatriz' => User::query()->firstOrCreate(
-                ['email' => 'avaliacao.beatriz@example.invalid'],
-                ['name' => 'Beatriz (demonstração)', 'password' => Hash::make(str()->random(40))],
-            ),
-            'carla' => User::query()->firstOrCreate(
-                ['email' => 'avaliacao.carla@example.invalid'],
-                ['name' => 'Carla (demonstração)', 'password' => Hash::make(str()->random(40))],
-            ),
-        ];
-
-        $reviews = [
-            ['conjunto-sandy', 'ana', 5, 'Elegante e versátil', 'A modelagem pantalona deixou o conjunto elegante, e a camisa combina facilmente com outras peças.'],
-            ['conjunto-sandy', 'beatriz', 4, 'Bom caimento', 'Gostei do caimento mais amplo da calça e do acabamento da camisa. A tabela de medidas ajudou na escolha.'],
-            ['conjunto-maite', 'carla', 5, 'Modelagem muito bonita', 'A blusa transpassada valoriza a cintura e a amarração lateral permite ajustar melhor ao corpo.'],
-            ['conjunto-maite', 'ana', 4, 'Confortável para ocasiões especiais', 'O conjunto tem aparência sofisticada e a calça ampla ficou confortável durante o uso.'],
-            ['conjunto-lorena', 'beatriz', 5, 'Leve e confortável', 'O tecido é leve e o cinto faixa ajuda a ajustar a cintura. Gostei bastante dos bolsos.'],
-            ['conjunto-stella', 'carla', 4, 'Ótimo para dias quentes', 'O shorts tem um comprimento confortável e a camisa permite usar as mangas dobradas.'],
-            ['vestido-agata', 'ana', 5, 'Vestido delicado', 'A manga de um ombro só e as camadas da saia deixam o vestido bonito e com bastante movimento.'],
-            ['conjunto-iris', 'beatriz', 5, 'Visual moderno', 'O colete veste bem e também funciona separado da calça. O conjunto ficou moderno e arrumado.'],
-            ['conjunto-iris', 'carla', 4, 'Boa combinação', 'Gostei do corte da calça e do fechamento do colete. As duas peças são fáceis de combinar.'],
-            ['conjunto-zara', 'ana', 5, 'Confortável e elegante', 'A calça pantalona tem bom movimento e a blusa cropped equilibra bem a proporção do conjunto.'],
-        ];
-
-        foreach ($reviews as [$slug, $reviewer, $rating, $title, $comment]) {
-            $product = Product::query()->where('slug', $slug)->firstOrFail();
-            $user = $reviewers[$reviewer];
-
-            ProductReview::query()->updateOrCreate(
-                ['product_id' => $product->id, 'user_id' => $user->id, 'is_demo' => true],
-                ['order_item_id' => null, 'rating' => $rating, 'title' => $title, 'comment' => $comment],
-            );
-        }
-
-        $this->line(count($reviews).' avaliações demonstrativas atualizadas.');
     }
 }

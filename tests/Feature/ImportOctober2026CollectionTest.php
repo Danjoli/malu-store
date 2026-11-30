@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
-use App\Models\ProductReview;
 use App\Models\ProductVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -64,10 +63,6 @@ class ImportOctober2026CollectionTest extends TestCase
         $this->assertSame(30, $zara->variants()->count());
         $this->assertSame(10, $zara->images()->count());
         $this->assertStringContainsString('Linho com elastano', $zara->composition);
-
-        $this->assertSame(10, ProductReview::query()->where('is_demo', true)->count());
-        $this->assertSame(2, ProductReview::query()->where('product_id', $sandy->id)->where('is_demo', true)->count());
-        $this->assertSame(0, ProductReview::query()->where('is_demo', true)->whereNotNull('order_item_id')->count());
 
         foreach (ProductImage::query()->get() as $image) {
             Storage::disk('local')->assertExists('products/'.$image->image);

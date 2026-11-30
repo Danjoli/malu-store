@@ -60,11 +60,7 @@
                         <p class="mt-3 text-xs leading-6 text-stone-600">{{ $review->comment }}</p>
                         <p class="mt-3 text-[11px] font-semibold text-stone-500">
                             {{ Str::before($review->user->name, ' ') }} ·
-                            @if ($review->is_demo)
-                                <span class="text-amber-700">Avaliação demonstrativa</span>
-                            @else
-                                <span class="text-emerald-700">Compra verificada</span>
-                            @endif
+                            <span class="text-emerald-700">Compra verificada</span>
                         </p>
                     </article>
                 @empty

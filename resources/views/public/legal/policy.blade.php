@@ -1,6 +1,7 @@
 @extends('layouts.public.app')
 
 @section('title', 'Política de Troca e Devolução')
+@section('meta_description', 'Consulte as condições e orientações para solicitar troca ou devolução de produtos comprados na Malu Store.')
 
 @section('content')
     <x-legal.document
