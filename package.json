@@ -14,7 +14,7 @@
         "concurrently": "^10.0.5",
         "laravel-vite-plugin": "^3.2.0",
         "tailwindcss": "^4.3.3",
-        "vite": "^8.3.2"
+        "vite": "^8.4.4"
     },
     "dependencies": {
         "@alpinejs/csp": "^3.17.5",
